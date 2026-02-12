@@ -1,0 +1,331 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Digital Poster & Wallpaper Store (Frontend: Storefront, Auth, Checkout, Downloads, Admin)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Customer-facing storefront with browsing, product details, purchase flow, and post-purchase downloads.",
+      "acceptanceCriteria": [
+        "A user can browse a list of products and open a product detail page.",
+        "A user can purchase a digital product and then download the file(s) they bought.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with route layout (header/footer) and wire core storefront navigation (Home, Catalog, Account, Admin). Ensure all user-facing copy is English."
+        },
+        {
+          "path": "frontend/src/components/store/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable product card used across Home/Catalog for consistent storefront browsing UI (title, price, preview image, availability)."
+        },
+        {
+          "path": "frontend/src/components/store/ProductImage.tsx",
+          "operation": "create",
+          "description": "Render product preview images using the blob-storage ExternalBlob direct URL when available; fall back to frontend/public/assets/generated/product-placeholder-set.dim_6x800x800.png when missing. Use the blob-storage component capability to display ExternalBlob via getDirectURL(). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useProducts.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for reading product catalog data from the backend interface (list + single product lookup client-side)."
+        },
+        {
+          "path": "frontend/src/pages/AccountPage.tsx",
+          "operation": "create",
+          "description": "Implement post-purchase downloads UI in the account area by listing orders/purchases and rendering download links for entitled ExternalBlob files. Use the blob-storage component capability to obtain downloadable URLs via getDirectURL(). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Internet Identity sign-in/out and basic account area with purchase history and protected download access.",
+      "acceptanceCriteria": [
+        "User can sign in via Internet Identity and sign out.",
+        "Signed-in users have an account page listing their purchases.",
+        "Downloads are only available to the purchasing user (or anonymous purchaser session if implemented) and cannot be accessed by random users."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button using the existing useInternetIdentity hook; clear cached React Query data on logout (per authorization component guidance). Use the authorization component capability for Internet Identity auth patterns and cache-clearing on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React Query hook to fetch getCallerUserProfile with correct loading behavior to prevent profile-setup modal flash (per authorization component guidance). Use the authorization component capability for user profile bootstrap flows. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupDialog.tsx",
+          "operation": "create",
+          "description": "Add a first-login profile setup dialog prompting for a display name and calling saveCallerUserProfile; avoid showing principal IDs. Use the authorization component capability for user profile setup requirements. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AccountPage.tsx",
+          "operation": "modify",
+          "description": "Gate account content behind Internet Identity login; show purchase history via getUserOrders for the signed-in principal and show download actions only when authenticated. Handle authorization failures gracefully with user-facing English errors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Storefront UI pages: Home (hero + featured/new), Catalog (type filters + price sorting), Product Detail, and responsive navigation/footer.",
+      "acceptanceCriteria": [
+        "Catalog supports filtering by product type and sorting by price.",
+        "Product detail page displays multiple preview images and clear pricing.",
+        "UI is responsive for mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create Home page with hero section and featured/new product grid; wire hero image from frontend/public/assets/generated/hero-banner.dim_1600x600.png and logo from frontend/public/assets/generated/logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/pages/CatalogPage.tsx",
+          "operation": "create",
+          "description": "Create Catalog page with filter for productType (poster/wallpaper) and price sorting; render a responsive grid of ProductCard."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Create Product Detail page showing multiple preview images (primary previewImage plus any additional previews if supported), description, price, availability, and add-to-cart/buy controls."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Create responsive header/navigation with links to Home, Catalog, Account, Cart, and Admin (Admin link only visible for admins). Include the wordmark logo from frontend/public/assets/generated/logo.dim_512x512.png."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Create responsive footer linking to Terms, Privacy, and Digital Download policy pages (REQ-9)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire routes for Home, Catalog, Product Detail, Account, and policy pages; ensure Header/Footer are rendered across pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Cart and checkout flow for one or multiple digital items with totals and order creation.",
+      "acceptanceCriteria": [
+        "User can add/remove items in cart and see subtotal/total.",
+        "Creating a checkout creates an order with line items and total amount.",
+        "After successful payment confirmation, the order status becomes paid and downloadable items become available."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create cart hooks backed by backend cart capabilities (getCart, addToCart, clearCart) and a local derived cart model that joins cart items with product details for pricing/totals."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "create",
+          "description": "Create a cart page showing items, quantities, remove/clear actions, and subtotal/total; provide a checkout button that initiates Stripe Checkout (REQ-6)."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire add-to-cart flow from product detail (select quantity, add item) and provide a clear path to view cart/checkout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route wiring for Cart page and navigation entry so the cart is reachable and not orphaned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Stripe Checkout (hosted) redirect flow with success/cancel handling; only enable downloads after backend verification.",
+      "acceptanceCriteria": [
+        "Checkout redirects to Stripe Checkout and returns to a success/cancel page.",
+        "Backend verifies the payment result (do not rely solely on frontend redirects) before marking an order as paid.",
+        "Downloads are not enabled until verification succeeds."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useStripeCheckout.ts",
+          "operation": "create",
+          "description": "Implement a checkout-session creation hook that calls createCheckoutSession and JSON-parses the response, validating a non-empty session url before redirecting. Use the stripe component capability for hosted checkout session creation/redirect guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/PaymentSuccessPage.tsx",
+          "operation": "create",
+          "description": "Create payment success page that reads the Stripe session id from URL params, calls getStripeSessionStatus, and displays a clear status; direct users to their Account downloads only after verification indicates completion."
+        },
+        {
+          "path": "frontend/src/pages/PaymentFailurePage.tsx",
+          "operation": "create",
+          "description": "Create payment cancel/failure page that explains the checkout was cancelled/failed and provides a route back to cart/catalog."
+        },
+        {
+          "path": "frontend/src/pages/AdminStripeSetupPanel.tsx",
+          "operation": "create",
+          "description": "Add an admin-only Stripe configuration panel: check isStripeConfigured and, if not configured, allow setting StripeConfiguration. Use the stripe component capability for PaymentSetup behavior and admin-only setup. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire routes for /payment-success and /payment-failure and ensure navigation does not attempt router navigation to Stripe URL (use full-page redirect)."
+        },
+        {
+          "path": "frontend/src/pages/CartPage.tsx",
+          "operation": "modify",
+          "description": "On checkout button click, build ShoppingItem[] from cart and products, call the Stripe session hook, and redirect via window.location.href (never navigate to an undefined URL)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Secure digital delivery UI that only shows/uses downloads when the user is entitled via paid orders, with clear errors otherwise.",
+      "acceptanceCriteria": [
+        "Attempting to download without entitlement fails with a clear error.",
+        "A paid user can download each purchased file successfully.",
+        "Download endpoints do not expose raw file data/listings to unauthenticated users."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/downloads/DownloadsList.tsx",
+          "operation": "create",
+          "description": "Create a downloads list component that fetches entitled files for the signed-in user (via backend capability) and renders download buttons/links. Use the blob-storage component capability to present downloadable ExternalBlob links using getDirectURL(). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AccountPage.tsx",
+          "operation": "modify",
+          "description": "Show downloads only for authenticated users and only after confirming paid order status in the displayed purchase history; surface authorization/entitlement failures as friendly English error messages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Admin-only dashboard UI to manage products and digital assets and view orders, guarded in the UI.",
+      "acceptanceCriteria": [
+        "Only authorized admin principals can access admin screens and backend admin methods.",
+        "Admin can create and update product fields and set active/inactive.",
+        "Admin can upload/attach downloadable file(s) to a product and the files become available for entitled downloads after purchase.",
+        "Admin can view a list of orders with status (created/paid/canceled/refunded if implemented)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/admin/AdminRouteGuard.tsx",
+          "operation": "create",
+          "description": "Create an admin route guard that checks isCallerAdmin/getCallerUserRole and shows an access denied screen when unauthorized. Use the authorization component capability for role-based access control UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create admin dashboard with tabs/sections for Products, Digital Assets (previews + downloadable files), Orders, and Stripe Setup (using AdminStripeSetupPanel)."
+        },
+        {
+          "path": "frontend/src/components/admin/ProductEditor.tsx",
+          "operation": "create",
+          "description": "Create product create/edit form (title, description, type, category, tags input if supported, availability toggle, priceCents, preview image reference). Use shadcn-ui components by composing from the existing ui library (do not modify frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/DigitalAssetUploader.tsx",
+          "operation": "create",
+          "description": "Create UI for attaching preview image and downloadable files to a product using ExternalBlob uploads and showing upload progress. Use the blob-storage component capability for ExternalBlob upload/progress and direct URL rendering. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/admin/OrdersTable.tsx",
+          "operation": "create",
+          "description": "Create orders list table showing order id, user, items, total, createdAt, and status; include basic filtering by status."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire /admin route to AdminDashboardPage wrapped with AdminRouteGuard; ensure it is reachable from the header only when admin."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Policies pages: Terms of Use, Privacy Policy, and Digital Download refund/usage notice, linked from footer.",
+      "acceptanceCriteria": [
+        "Terms, Privacy, and Digital Download policy pages exist and are linked from the footer.",
+        "Copy is in English and clearly states digital download nature and basic usage/license language (non-exclusive personal use unless otherwise specified)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/policies/TermsPage.tsx",
+          "operation": "create",
+          "description": "Create Terms of Use page with clear English copy appropriate for a digital download store."
+        },
+        {
+          "path": "frontend/src/pages/policies/PrivacyPage.tsx",
+          "operation": "create",
+          "description": "Create Privacy Policy page with clear English copy describing data collected for purchases and account usage."
+        },
+        {
+          "path": "frontend/src/pages/policies/DigitalDownloadsPolicyPage.tsx",
+          "operation": "create",
+          "description": "Create Digital Download Policy page including refund/usage notice and basic license language (non-exclusive personal use unless otherwise specified), in English."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Add footer links to Terms, Privacy, and Digital Download policy pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire routes for the three policy pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Apply a cohesive digital art shop theme (non-blue/purple primary) across pages and components.",
+      "acceptanceCriteria": [
+        "A consistent theme is applied across navigation, buttons, product cards, and forms.",
+        "Primary palette is not blue/purple unless later requested.",
+        "Pages look cohesive and “storefront-ready” (clear hierarchy, readable typography, consistent spacing)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global theme tokens (Tailwind CSS variables used by shadcn) with a warm neutral primary palette (avoid blue/purple) and consistent typography/spacing defaults."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions as needed to support the chosen warm-neutral storefront palette and consistent component styling without introducing a blue/purple primary."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Apply consistent storefront-ready styling for navigation, buttons, and layout spacing using composed shadcn-ui components (without modifying frontend/src/components/ui). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/store/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Apply cohesive card styling (hierarchy, typography, spacing) consistent with the global theme."
+        },
+        {
+          "path": "frontend/public/assets/generated/logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at frontend/public/assets/generated/logo.dim_512x512.png and ensure it is referenced by the UI (Header/Home)."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-banner.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner asset at frontend/public/assets/generated/hero-banner.dim_1600x600.png and ensure it is referenced by the Home hero."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-placeholder-set.dim_6x800x800.png",
+          "operation": "create",
+          "description": "Add the generated product placeholder set at frontend/public/assets/generated/product-placeholder-set.dim_6x800x800.png and ensure it is used as a fallback for missing previews."
+        }
+      ]
+    }
+  ]
+}

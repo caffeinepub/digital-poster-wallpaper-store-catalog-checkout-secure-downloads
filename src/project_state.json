@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website to sell digital posters and wallpapers (digital downloads).",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Minimalist wordmark logo with abstract poster/wallpaper motif (logo.dim_512x512.png)\n- Wide hero banner with modern digital-art collage aesthetic and warm neutral palette (hero-banner.dim_1600x600.png)\n- Set of 6 square product placeholder preview artworks with varied styles (product-placeholder-set.dim_6x800x800.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-customer-facing-storefront-that-sells-digital-posters-and-wallpapers-including-browsing-product-details-purchase-flow-and-post-purchase-downloads",
+      "title": "Create a customer-facing storefront that sells digital posters and wallpapers, including browsing, product details, purchase flow, and post-purchase downloads.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-a-basic-user-account-area-that-shows-purchase-history-and-provides-download-access-for-purchased-items",
+      "title": "Implement Internet Identity sign-in and a basic user account area that shows purchase history and provides download access for purchased items.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-storefront-ui-pages-home-hero-featured-new-items-catalog-filters-for-poster-wallpaper-price-sorting-product-detail-previews-description-price-add-to-cart-buy-and-responsive-navigation-footer",
+      "title": "Build storefront UI pages: Home (hero + featured/new items), Catalog (filters for poster/wallpaper + price sorting), Product Detail (previews, description, price, add-to-cart/buy), and responsive navigation/footer.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-cart-and-checkout-flow-that-supports-purchasing-one-or-multiple-digital-items-calculates-totals-and-creates-an-order-record",
+      "title": "Implement a cart and checkout flow that supports purchasing one or multiple digital items, calculates totals, and creates an order record.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-stripe-checkout-hosted-for-payment-processing-including-handling-success-cancel-returns-and-verifying-payment-on-the-backend-before-granting-download-access",
+      "title": "Integrate Stripe Checkout (hosted) for payment processing, including handling success/cancel returns and verifying payment on the backend before granting download access.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-secure-digital-delivery-each-product-can-have-one-or-more-downloadable-files-only-users-with-a-paid-order-for-that-product-can-download-those-files",
+      "title": "Implement secure digital delivery: each product can have one or more downloadable files; only users with a paid order for that product can download those files.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-only-dashboard-to-manage-products-and-digital-assets-create-edit-deactivate-products-upload-preview-images-metadata-upload-downloadable-files-and-view-orders",
+      "title": "Create an admin-only dashboard to manage products and digital assets: create/edit/deactivate products, upload preview images metadata, upload downloadable files, and view orders.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-storefront-policies-and-supporting-pages-terms-of-use-privacy-policy-and-a-refund-usage-notice-suitable-for-digital-downloads",
+      "title": "Add basic storefront policies and supporting pages: Terms of Use, Privacy Policy, and a refund/usage notice suitable for digital downloads.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-coherent-creative-visual-theme-for-a-digital-art-shop-colors-typography-spacing-and-component-styling-and-use-it-consistently-across-all-pages-without-using-a-blue-purple-primary-palette",
+      "title": "Apply a coherent, creative visual theme for a digital art shop (colors, typography, spacing, and component styling) and use it consistently across all pages without using a blue/purple primary palette.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build a website to sell digital posters and wallpapers (product catalog, checkout, and digital delivery/downloads).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Implement product catalog data model and APIs: products must support posters and wallpapers, with fields for title, description, preview images, price, category/type, tags, and availability.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Digital Poster & Wallpaper Store (Catalog, Checkout, Secure Downloads)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

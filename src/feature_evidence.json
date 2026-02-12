@@ -1,0 +1,230 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-customer-facing-storefront-that-sells-digital-posters-and-wallpapers-including-browsing-product-details-purchase-flow-and-post-purchase-downloads",
+      "featureTitle": "Create a customer-facing storefront that sells digital posters and wallpapers, including browsing, product details, purchase flow, and post-purchase downloads.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/store/ProductCard.tsx",
+        "frontend/src/components/store/ProductImage.tsx",
+        "frontend/src/pages/AccountPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-and-a-basic-user-account-area-that-shows-purchase-history-and-provides-download-access-for-purchased-items",
+      "featureTitle": "Implement Internet Identity sign-in and a basic user account area that shows purchase history and provides download access for purchased items.",
+      "files": [
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupDialog.tsx",
+        "frontend/src/pages/AccountPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-storefront-ui-pages-home-hero-featured-new-items-catalog-filters-for-poster-wallpaper-price-sorting-product-detail-previews-description-price-add-to-cart-buy-and-responsive-navigation-footer",
+      "featureTitle": "Build storefront UI pages: Home (hero + featured/new items), Catalog (filters for poster/wallpaper + price sorting), Product Detail (previews, description, price, add-to-cart/buy), and responsive navigation/footer.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/pages/CatalogPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-cart-and-checkout-flow-that-supports-purchasing-one-or-multiple-digital-items-calculates-totals-and-creates-an-order-record",
+      "featureTitle": "Implement a cart and checkout flow that supports purchasing one or multiple digital items, calculates totals, and creates an order record.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-stripe-checkout-hosted-for-payment-processing-including-handling-success-cancel-returns-and-verifying-payment-on-the-backend-before-granting-download-access",
+      "featureTitle": "Integrate Stripe Checkout (hosted) for payment processing, including handling success/cancel returns and verifying payment on the backend before granting download access.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useStripeCheckout.ts",
+        "frontend/src/pages/CartPage.tsx",
+        "frontend/src/pages/PaymentFailurePage.tsx",
+        "frontend/src/pages/PaymentSuccessPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-secure-digital-delivery-each-product-can-have-one-or-more-downloadable-files-only-users-with-a-paid-order-for-that-product-can-download-those-files",
+      "featureTitle": "Implement secure digital delivery: each product can have one or more downloadable files; only users with a paid order for that product can download those files.",
+      "files": [
+        "frontend/src/pages/AccountPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-admin-only-dashboard-to-manage-products-and-digital-assets-create-edit-deactivate-products-upload-preview-images-metadata-upload-downloadable-files-and-view-orders",
+      "featureTitle": "Create an admin-only dashboard to manage products and digital assets: create/edit/deactivate products, upload preview images metadata, upload downloadable files, and view orders.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/admin/DigitalAssetUploader.tsx",
+        "frontend/src/components/admin/OrdersTable.tsx",
+        "frontend/src/components/admin/ProductEditor.tsx",
+        "frontend/src/pages/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-storefront-policies-and-supporting-pages-terms-of-use-privacy-policy-and-a-refund-usage-notice-suitable-for-digital-downloads",
+      "featureTitle": "Add basic storefront policies and supporting pages: Terms of Use, Privacy Policy, and a refund/usage notice suitable for digital downloads.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/pages/policies/DigitalDownloadsPolicyPage.tsx",
+        "frontend/src/pages/policies/PrivacyPage.tsx",
+        "frontend/src/pages/policies/TermsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-coherent-creative-visual-theme-for-a-digital-art-shop-colors-typography-spacing-and-component-styling-and-use-it-consistently-across-all-pages-without-using-a-blue-purple-primary-palette",
+      "featureTitle": "Apply a coherent, creative visual theme for a digital art shop (colors, typography, spacing, and component styling) and use it consistently across all pages without using a blue/purple primary palette.",
+      "files": [
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/store/ProductCard.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "http-outcalls@3.0.0",
+        "stripe@3.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

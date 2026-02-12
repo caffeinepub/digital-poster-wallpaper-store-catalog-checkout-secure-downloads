@@ -1,0 +1,205 @@
+{
+  "kind": "build_request",
+  "title": "Digital Poster & Wallpaper Store (Catalog, Checkout, Secure Downloads)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a customer-facing storefront that sells digital posters and wallpapers, including browsing, product details, purchase flow, and post-purchase downloads.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A user can browse a list of products and open a product detail page.",
+        "A user can purchase a digital product and then download the file(s) they bought.",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement Internet Identity sign-in and a basic user account area that shows purchase history and provides download access for purchased items.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can sign in via Internet Identity and sign out.",
+        "Signed-in users have an account page listing their purchases.",
+        "Downloads are only available to the purchasing user (or anonymous purchaser session if implemented) and cannot be accessed by random users."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement product catalog data model and APIs: products must support posters and wallpapers, with fields for title, description, preview images, price, category/type, tags, and availability.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query methods to list products and fetch a product by id.",
+        "Products include at minimum: id, title, description, type (poster/wallpaper), price, previewImageUrls, and active/inactive status.",
+        "Inactive products do not appear in the public catalog."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build storefront UI pages: Home (hero + featured/new items), Catalog (filters for poster/wallpaper + price sorting), Product Detail (previews, description, price, add-to-cart/buy), and responsive navigation/footer.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Catalog supports filtering by product type and sorting by price.",
+        "Product detail page displays multiple preview images and clear pricing.",
+        "UI is responsive for mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement a cart and checkout flow that supports purchasing one or multiple digital items, calculates totals, and creates an order record.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can add/remove items in cart and see subtotal/total.",
+        "Creating a checkout creates an order with line items and total amount.",
+        "After successful payment confirmation, the order status becomes paid and downloadable items become available."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Integrate Stripe Checkout (hosted) for payment processing, including handling success/cancel returns and verifying payment on the backend before granting download access.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout redirects to Stripe Checkout and returns to a success/cancel page.",
+        "Backend verifies the payment result (do not rely solely on frontend redirects) before marking an order as paid.",
+        "Downloads are not enabled until verification succeeds."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement secure digital delivery: each product can have one or more downloadable files; only users with a paid order for that product can download those files.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Attempting to download without entitlement fails with a clear error.",
+        "A paid user can download each purchased file successfully.",
+        "Download endpoints do not expose raw file data/listings to unauthenticated users."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Create an admin-only dashboard to manage products and digital assets: create/edit/deactivate products, upload preview images metadata, upload downloadable files, and view orders.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Only authorized admin principals can access admin screens and backend admin methods.",
+        "Admin can create and update product fields and set active/inactive.",
+        "Admin can upload/attach downloadable file(s) to a product and the files become available for entitled downloads after purchase.",
+        "Admin can view a list of orders with status (created/paid/canceled/refunded if implemented)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add basic storefront policies and supporting pages: Terms of Use, Privacy Policy, and a refund/usage notice suitable for digital downloads.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Terms, Privacy, and Digital Download policy pages exist and are linked from the footer.",
+        "Copy is in English and clearly states digital download nature and basic usage/license language (non-exclusive personal use unless otherwise specified)."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Apply a coherent, creative visual theme for a digital art shop (colors, typography, spacing, and component styling) and use it consistently across all pages without using a blue/purple primary palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website to sell digital posters, wallpapers."
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is applied across navigation, buttons, product cards, and forms.",
+        "Primary palette is not blue/purple unless later requested.",
+        "Pages look cohesive and “storefront-ready” (clear hierarchy, readable typography, consistent spacing)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (all logic in the main actor).",
+    "Do not modify any files under frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui (compose instead).",
+    "Do not introduce external databases or non-supported backend runtimes."
+  ],
+  "nonGoals": [
+    "Physical shipping, print-on-demand fulfillment, or inventory tracking for physical goods.",
+    "Third-party auth providers other than Internet Identity.",
+    "Real-time chat/support widgets, push notifications, or email delivery integrations."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimalist wordmark logo with abstract poster/wallpaper motif (logo.dim_512x512.png)",
+      "Wide hero banner with modern digital-art collage aesthetic and warm neutral palette (hero-banner.dim_1600x600.png)",
+      "Set of 6 square product placeholder preview artworks with varied styles (product-placeholder-set.dim_6x800x800.png)"
+    ],
+    "edits": []
+  }
+}

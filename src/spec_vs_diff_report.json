@@ -1,0 +1,87 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T12:24:15.476Z",
+  "summary": "The diff adds a Motoko backend actor with product/order/cart/user models plus a new React storefront/admin UI skeleton. Several REQ-3 catalog API/data-model acceptance criteria are not evidenced (product-by-id query, tags, and filtering inactive products from the public catalog). Some extra, non-requested integration/branding behaviors are also introduced (caffeine admin token URL parameter initialization and a caffeine.ai footer referral link).",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Backend must expose query methods to list products and fetch a product by id.",
+      "reason": "A public list method is shown (getProducts), but no product-by-id query method is evidenced in the provided backend excerpt.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Inactive products do not appear in the public catalog.",
+      "reason": "The public getProducts method returns all products via products.values().toArray() with no filtering on availability/active status.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Products must support tags (in addition to title, description, type, price, previews, availability).",
+      "reason": "The Product type includes id/title/description/productType/category/priceCents/available/createdAt/previewImage/digitalFiles but no tags field is present.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Initialization of backend access control using a secret token taken from a URL query parameter named 'caffeineAdminToken'.",
+      "reason": "The BuildRequest requires admin-only access control but does not request any URL-parameter secret-token bootstrap mechanism or 'caffeine' admin token handling.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Footer includes a referral/attribution link to caffeine.ai with tracking parameters.",
+      "reason": "The BuildRequest asks for policy pages linked in the footer, but does not request third-party promotional links/attribution in the UI.",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.63,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/admin/AdminStripeSetupPanel.tsx",
+    "frontend/src/components/admin/DigitalAssetUploader.tsx",
+    "frontend/src/components/admin/OrdersTable.tsx",
+    "frontend/src/components/admin/ProductEditor.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupDialog.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/store/ProductCard.tsx",
+    "frontend/src/components/store/ProductImage.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useStripeCheckout.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AccountPage.tsx",
+    "frontend/src/pages/AdminDashboardPage.tsx",
+    "frontend/src/pages/CartPage.tsx",
+    "frontend/src/pages/CatalogPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/PaymentFailurePage.tsx",
+    "frontend/src/pages/PaymentSuccessPage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "frontend/src/pages/policies/DigitalDownloadsPolicyPage.tsx",
+    "frontend/src/pages/policies/PrivacyPage.tsx",
+    "frontend/src/pages/policies/TermsPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
